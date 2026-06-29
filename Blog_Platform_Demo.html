@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Blog Platform Demo</title>
+<style>
+body{margin:0;font-family:Arial;background:#f4f6f9}
+header{background:#1e3a8a;color:#fff;padding:15px 30px;display:flex;justify-content:space-between}
+nav a{color:#fff;text-decoration:none;margin:0 10px}
+.container{max-width:1100px;margin:auto;padding:20px}
+.card{background:#fff;padding:18px;margin:18px 0;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+input,textarea{width:100%;padding:10px;margin:8px 0}
+button{background:#2563eb;color:#fff;border:none;padding:10px 16px;border-radius:5px;cursor:pointer}
+.comment{margin-left:20px;padding:8px;border-left:3px solid #2563eb;background:#f8fbff}
+footer{text-align:center;background:#1e3a8a;color:#fff;padding:15px}
+</style>
+</head>
+<body>
+<header><h2>BlogSphere</h2><nav><a href="#">Home</a><a href="#">Create Post</a><a href="#">Login</a><a href="#">Register</a></nav></header>
+<div class="container">
+<div class="card">
+<h2>Create Blog Post</h2>
+<input id="title" placeholder="Blog Title">
+<textarea id="content" rows="5" placeholder="Write your blog..."></textarea>
+<button onclick="publish()">Publish</button>
+</div>
+<div id="posts"></div>
+</div>
+<footer>© 2026 BlogSphere Demo</footer>
+<script>
+let posts=[];
+function publish(){
+const t=title.value.trim(), c=content.value.trim();
+if(!t||!c){alert("Enter title and content");return;}
+posts.unshift({title:t,content:c,comments:[]});
+title.value="";content.value="";
+render();
+}
+function addComment(i){
+const inp=document.getElementById("c"+i);
+if(inp.value.trim()=="")return;
+posts[i].comments.push(inp.value);
+inp.value="";
+render();
+}
+function delPost(i){posts.splice(i,1);render();}
+function render(){
+const div=document.getElementById("posts");
+div.innerHTML="";
+posts.forEach((p,i)=>{
+div.innerHTML+=`<div class='card'>
+<h2>${p.title}</h2>
+<p>${p.content}</p>
+<button onclick='delPost(${i})'>Delete</button>
+<hr><h3>Comments</h3>
+${p.comments.map(x=>"<div class='comment'>"+x+"</div>").join("")}
+<input id='c${i}' placeholder='Write a comment'>
+<button onclick='addComment(${i})'>Comment</button>
+</div>`;
+});
+}
+</script>
+</body></html>
